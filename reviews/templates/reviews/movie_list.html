@@ -1,0 +1,46 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}Каталог фільмів{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold">Популярні фільми</h1>
+</div>
+
+{% if query %}
+    <div class="alert alert-dark border-secondary mb-4">
+        Результати пошуку за запитом: <strong class="text-primary">"{{ query }}"</strong> 
+        | <a href="{% url 'movie_list' %}" class="text-decoration-none">Скинути пошук</a>
+    </div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in movies %}
+    <div class="col">
+        <div class="card h-100 bg-dark text-white border-0 shadow-sm" style="transition: transform 0.2s;">
+            {% if movie.poster_url %}
+                <img src="{{ movie.poster_url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 350px; object-fit: cover;">
+            {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 350px;">
+                    Немає постеру
+                </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold">{{ movie.title }}</h5>
+                <p class="card-text text-secondary small">{{ movie.description|truncatewords:15 }}</p>
+                <div class="mt-auto">
+                    <a href="{% url 'movie_detail' movie.id %}" class="btn btn-outline-primary w-100">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <div class="alert alert-dark border-secondary">
+            <h4 class="text-secondary">Нічого не знайдено</h4>
+            <p class="mb-0">Спробуйте змінити запит або подивіться наш <a href="{% url 'movie_list' %}">повний каталог</a>.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

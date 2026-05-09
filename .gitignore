@@ -1,0 +1,15 @@
+# Секрети та конфігурації (КРИТИЧНО!)
+.env
+*.sqlite3
+
+# Python та Django
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Docker та статика
+postgres_data/
+media/
+static/
